@@ -1,3 +1,5 @@
+using System.Numerics;
+
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
 
@@ -5,9 +7,9 @@ app.MapGet($"/abdimuratov2005_yandex_com", (string? x, string? y) => Return(x, y
 
 string Return(string? x, string? y)
 {
-  if (long.TryParse(x, out long parsedX) && long.TryParse(y, out long parsedY))
+  if (BigInteger.TryParse(x, out BigInteger parsedX) && BigInteger.TryParse(y, out BigInteger parsedY))
   {
-    if (parsedX > 0 && parsedY > 0)
+    if (parsedX > BigInteger.Zero && parsedY > BigInteger.Zero)
     {
       var result = parsedX / Gcd(parsedX, parsedY) * parsedY;
       return result.ToString();
@@ -17,9 +19,9 @@ string Return(string? x, string? y)
   return "NaN";
 }
 
-long Gcd(long a, long b)
+BigInteger Gcd(BigInteger a, BigInteger b)
 {
-  while (b != 0)
+  while (b != BigInteger.Zero)
   {
     var temp = a % b;
     a = b;
